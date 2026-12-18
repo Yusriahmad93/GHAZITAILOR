@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kedai Jahit NAMA KEDAI | Galeri, Harga & Lokasi</title>
+  <meta name="description" content="Kedai jahit NAMA KEDAI. Lihat hasil jahitan, senarai harga, testimoni pelanggan dan lokasi kami.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #fbf7f2;
+      --card: #ffffff;
+      --text: #2b2420;
+      --muted: #7a6f66;
+      --accent: #8b3a3a;
+      --accent-dark: #5e2323;
+      --gold: #d9b26f;
+      --line: #eadfd3;
+      --wa: #25d366;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.65; }
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+    h1, h2, h3 { font-family: var(--serif); line-height: 1.2; }
+
+    /* ===== Butang ===== */
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; font-weight: 600; font-size: 16px;
+      padding: 14px 28px; border-radius: 999px;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn svg { width: 22px; height: 22px; fill: currentColor; }
+    .btn-wa { background: var(--wa); color: #fff; box-shadow: 0 6px 18px rgba(37,211,102,.35); }
+    .btn-ghost { border: 1.5px solid rgba(255,255,255,.6); color: #fff; }
+    .btn-ghost:hover { background: rgba(255,255,255,.1); }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 88vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; color: #fff;
+      padding: 80px 0;
+      background:
+        linear-gradient(rgba(60,20,20,.72), rgba(60,20,20,.82)),
+        url("images/hero.jpg") center/cover no-repeat,
+        linear-gradient(135deg, #8b3a3a, #3d1616);
+    }
+    .hero .tag {
+      display: inline-block; font-size: 13px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 16px;
+    }
+    .hero h1 { font-size: clamp(38px, 8vw, 68px); margin-bottom: 16px; }
+    .hero p { font-size: 18px; max-width: 520px; margin: 0 auto 32px; opacity: .92; }
+    .hero .btns { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+    .hero .points {
+      display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: center;
+      margin-top: 40px; font-size: 14px; color: var(--gold);
+    }
+
+    /* ===== Seksyen ===== */
+    section { padding: 72px 0; }
+    .sec-head { text-align: center; margin-bottom: 36px; }
+    .sec-head .kicker { color: var(--accent); font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; font-weight: 600; }
+    .sec-head h2 { font-size: clamp(28px, 5vw, 38px); margin-top: 6px; }
+    .sec-head p { color: var(--muted); margin-top: 8px; }
+
+    /* ===== GALERI ===== */
+    .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (min-width: 720px) { .gallery { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
+    .g {
+      position: relative; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 16px;
+      background: linear-gradient(160deg, #f0e4d6, #e2cdb6);
+    }
+    .g img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; transition: transform .5s;
+    }
+    .g:hover img { transform: scale(1.06); }
+    .g .ph {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      color: #a08868; font-size: 14px; padding: 12px;
+    }
+    .g .ph small { font-size: 11px; opacity: .8; }
+    .g figcaption {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+      padding: 28px 14px 12px; color: #fff; font-size: 14px; font-weight: 500;
+      background: linear-gradient(transparent, rgba(30,10,10,.75));
+    }
+
+    /* ===== HARGA ===== */
+    #harga { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .price-card { max-width: 640px; margin: 0 auto; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--bg); }
+    .price-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 18px 22px; border-bottom: 1px solid var(--line); }
+    .price-row:last-child { border-bottom: none; }
+    .price-row .name small { display: block; color: var(--muted); font-size: 13px; }
+    .price-row .amt { font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+    .note { max-width: 640px; margin: 16px auto 0; font-size: 14px; color: var(--muted); text-align: center; }
+
+    /* ===== TESTIMONI ===== */
+    .testi { display: grid; gap: 18px; }
+    @media (min-width: 720px) { .testi { grid-template-columns: repeat(3, 1fr); } }
+    .t-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 26px 22px; }
+    .t-card .stars { color: var(--gold); letter-spacing: 3px; margin-bottom: 10px; }
+    .t-card p { font-size: 15px; margin-bottom: 16px; }
+    .t-card .who { font-weight: 600; font-size: 14px; }
+    .t-card .who span { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+
+    /* ===== LOKASI (BAWAH SEKALI) ===== */
+    #lokasi { background: linear-gradient(160deg, var(--accent-dark), #2e1010); color: #fff; }
+    #lokasi .sec-head .kicker { color: var(--gold); }
+    #lokasi .sec-head p { color: rgba(255,255,255,.75); }
+    .loc-grid { display: grid; gap: 24px; align-items: start; }
+    @media (min-width: 820px) { .loc-grid { grid-template-columns: 1fr 1fr; } }
+    .info { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); border-radius: 18px; padding: 26px 24px; }
+    .info h3 { font-size: 20px; margin-bottom: 8px; color: var(--gold); }
+    .info .addr { margin-bottom: 22px; }
+    .hours { width: 100%; border-collapse: collapse; margin-bottom: 26px; font-size: 15px; }
+    .hours td { padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.12); }
+    .hours td:last-child { text-align: right; }
+    .hours tr:last-child td { border-bottom: none; }
+    .hours .closed td:last-child { color: #ff9c9c; }
+    .info .btn { width: 100%; justify-content: center; }
+    .map-link { display: block; text-align: center; margin-top: 14px; color: var(--gold); font-weight: 500; text-decoration: none; font-size: 15px; }
+    .map { border: 0; width: 100%; height: 100%; min-height: 340px; border-radius: 18px; }
+
+    footer { background: #1f0b0b; color: rgba(255,255,255,.6); text-align: center; font-size: 14px; padding: 24px 0 96px; }
+
+    /* ===== WhatsApp terapung ===== */
+    .float-wa {
+      position: fixed; right: 18px; bottom: 18px; z-index: 20;
+      width: 60px; height: 60px; border-radius: 50%; background: var(--wa);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 20px rgba(0,0,0,.3);
+    }
+    .float-wa svg { width: 32px; height: 32px; fill: #fff; }
+  </style>
+</head>
+<body>
+
+  <!-- Ikon WhatsApp (guna semula) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="wa" viewBox="0 0 24 24">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/>
+    </symbol>
+  </svg>
+
+  <!-- ========== HERO ========== -->
+  <header class="hero">
+    <div class="wrap">
+      <span class="tag">Kedai Jahit</span>
+      <h1>NAMA KEDAI</h1>
+      <p>Jahitan kemas, potongan elok, siap on-time. Dari baju raya sampai baju kenduri.</p>
+      <div class="btns">
+        <a class="btn btn-wa" href="https://wa.me/60123456789?text=Salam%2C%20saya%20nak%20tanya%20pasal%20tempahan%20jahit" target="_blank" rel="noopener">
+          <svg><use href="#wa"/></svg> WhatsApp Kami
+        </a>
+        <a class="btn btn-ghost" href="#harga">Lihat Harga</a>
+      </div>
+      <div class="points">
+        <span>✓ Jahitan kemas</span>
+        <span>✓ Harga berpatutan</span>
+        <span>✓ Siap on-time</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== GALERI ========== -->
+  <section id="galeri">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Galeri</span>
+        <h2>Hasil Jahitan Kami</h2>
+        <p>Antara tempahan pelanggan yang dah siap.</p>
+      </div>
+
+      <div class="gallery">
+        <figure class="g">
+          <span class="ph">Gambar 1<small>images/baju1.jpg</small></span>
+          <img src="images/baju1.jpg" alt="Baju kurung moden" loading="lazy" onerror="this.style.display='none'">
+          <figcaption>Baju Kurung Moden</figcaption>
+        </figure>
+        <figure class="g">
+          <span class="ph">Gambar 2<small>images/baju2.jpg</small></span>
+          <img src="images/baju2.jpg" alt="Baju Melayu" loading="lazy" onerror="this.style.display='none'">
+          <figcaption>Baju Melayu</figcaption>
+        </figure>
+        <figure class="g">
+          <span class="ph">Gambar 3<small>images/baju3.jpg</small></span>
+          <img src="images/baju3.jpg" alt="Kebaya" loading="lazy" onerror="this.style.display='none'">
+          <figcaption>Kebaya</figcaption>
+        </figure>
+        <figure class="g">
+          <span class="ph">Gambar 4<small>images/baju4.jpg</small></span>
+          <img src="images/baju4.jpg" alt="Baju sedondon keluarga" loading="lazy" onerror="this.style.display='none'">
+          <figcaption>Baju Sedondon Keluarga</figcaption>
+        </figure>
+        <figure class="g">
+          <span class="ph">Gambar 5<small>images/baju5.jpg</small></span>
+          <img src="images/baju5.jpg" alt="Dress" loading="lazy" onerror="this.style.display='none'">
+          <figcaption>Dress</figcaption>
+        </figure>
+        <figure class="g">
+          <span class="ph">Gambar 6<small>images/baju6.jpg</small></span>
+          <img src="images/baju6.jpg" alt="Baju pengantin" loading="lazy" onerror="this.style.display='none'">
+          <figcaption>Baju Pengantin</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== HARGA ========== -->
+  <section id="harga">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Harga</span>
+        <h2>Senarai Harga</h2>
+        <p>Harga bermula dari. Harga akhir bergantung pada kain dan design.</p>
+      </div>
+
+      <div class="price-card">
+        <div class="price-row">
+          <div class="name">Baju Kurung<small>Kain pelanggan sendiri</small></div>
+          <div class="amt">RM 60</div>
+        </div>
+        <div class="price-row">
+          <div class="name">Baju Melayu<small>Kain pelanggan sendiri</small></div>
+          <div class="amt">RM 55</div>
+        </div>
+        <div class="price-row">
+          <div class="name">Kebaya / Dress<small>Design biasa</small></div>
+          <div class="amt">RM 80</div>
+        </div>
+        <div class="price-row">
+          <div class="name">Seluar / Skirt</div>
+          <div class="amt">RM 35</div>
+        </div>
+        <div class="price-row">
+          <div class="name">Ubah Saiz / Repair</div>
+          <div class="amt">RM 10</div>
+        </div>
+        <div class="price-row">
+          <div class="name">Potong Kaki Seluar</div>
+          <div class="amt">RM 8</div>
+        </div>
+      </div>
+      <p class="note">* Tempahan musim perayaan mungkin ambil masa lebih lama. WhatsApp kami untuk tanya.</p>
+    </div>
+  </section>
+
+  <!-- ========== TESTIMONI ========== -->
+  <!-- PENTING: Tukar 3 testimoni di bawah dengan komen pelanggan sebenar kau (screenshot WhatsApp / FB / Google review). -->
+  <section id="testimoni">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Testimoni</span>
+        <h2>Kata Pelanggan Kami</h2>
+      </div>
+
+      <div class="testi">
+        <div class="t-card">
+          <div class="stars">★★★★★</div>
+          <p>Jahitan kemas gila, siap awal dari tarikh janji. Baju raya anak-anak semua muat elok.</p>
+          <div class="who">Nama Pelanggan 1<span>Tempah baju kurung</span></div>
+        </div>
+        <div class="t-card">
+          <div class="stars">★★★★★</div>
+          <p>Harga berpatutan, kakak jahit ni layan baik. Memang akan datang lagi untuk tempahan seterusnya.</p>
+          <div class="who">Nama Pelanggan 2<span>Tempah baju Melayu</span></div>
+        </div>
+        <div class="t-card">
+          <div class="stars">★★★★★</div>
+          <p>Saiz tepat, potongan cantik. Kawan-kawan semua tanya tempah kat mana.</p>
+          <div class="who">Nama Pelanggan 3<span>Tempah kebaya</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== LOKASI, WAKTU OPERASI & WHATSAPP (BAWAH SEKALI) ========== -->
+  <section id="lokasi">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Jumpa Kami</span>
+        <h2>Lokasi & Waktu Operasi</h2>
+        <p>Datang je ke kedai, atau WhatsApp dulu untuk tanya.</p>
+      </div>
+
+      <div class="loc-grid">
+        <div class="info">
+          <h3>Alamat</h3>
+          <p class="addr">No. 12, Jalan Contoh 1,<br>Taman Contoh, 47000 Selangor</p>
+
+          <h3>Waktu Operasi</h3>
+          <table class="hours">
+            <tr><td>Isnin - Jumaat</td><td>10.00 pagi - 6.00 petang</td></tr>
+            <tr><td>Sabtu</td><td>10.00 pagi - 4.00 petang</td></tr>
+            <tr class="closed"><td>Ahad & Cuti Umum</td><td>Tutup</td></tr>
+          </table>
+
+          <a class="btn btn-wa" href="https://wa.me/60123456789?text=Salam%2C%20saya%20nak%20tanya%20pasal%20tempahan%20jahit" target="_blank" rel="noopener">
+            <svg><use href="#wa"/></svg> WhatsApp Sekarang
+          </a>
+          <a class="map-link" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/search/?api=1&query=No.+12,+Jalan+Contoh+1,+Taman+Contoh,+47000+Selangor">
+            Buka di Google Maps →
+          </a>
+        </div>
+
+        <iframe
+          class="map"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=No.+12,+Jalan+Contoh+1,+Taman+Contoh,+47000+Selangor&output=embed"
+          title="Peta lokasi kedai">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">© 2026 NAMA KEDAI. Semua hak terpelihara.</div>
+  </footer>
+
+  <!-- Butang WhatsApp terapung -->
+  <a class="float-wa" aria-label="WhatsApp kami"
+     href="https://wa.me/60123456789?text=Salam%2C%20saya%20nak%20tanya%20pasal%20tempahan%20jahit" target="_blank" rel="noopener">
+    <svg><use href="#wa"/></svg>
+  </a>
+
+</body>
+</html>
